@@ -86,8 +86,9 @@ export async function initPopup() {
 
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab?.id === undefined) throw new Error("There is no tab");
-    const scans = await scanTab(tab.id);
+    const tabId = tab?.id;
+    if (tabId === undefined) throw new Error("There is no tab");
+    const scans = await scanTab(tabId);
     const summary = summarize(scans, (css) => toColor(css, status));
     status.style.color = "";
 
@@ -112,6 +113,17 @@ export async function initPopup() {
       );
     exportTo("css", "CSS");
     exportTo("tailwind", "Tema de Tailwind");
+
+    const inspect = element("inspect", HTMLButtonElement);
+    inspect.disabled = false;
+    inspect.addEventListener("click", async () => {
+      try {
+        await chrome.scripting.executeScript({ target: { tabId }, func: () => globalThis.webFontColor?.inspect() });
+        window.close();
+      } catch {
+        status.textContent = "No se pudo inspeccionar. Recarga la página y prueba de nuevo.";
+      }
+    });
 
     const colors = new Set([...texts, ...backgrounds].map((color) => color.join())).size;
     status.textContent = `${fonts.length} ${fonts.length === 1 ? "fuente" : "fuentes"} y ${colors} ${colors === 1 ? "color" : "colores"}`;

@@ -63,9 +63,22 @@ it("copies values and exports", async () => {
   await vi.waitFor(() => expect($("status").textContent).toContain("No se pudo copiar"));
 });
 
+it("starts the inspector and closes", async () => {
+  const close = vi.spyOn(window, "close").mockReturnValue();
+  await initPopup();
+  executeScript.mockRejectedValueOnce(new Error("The tab was closed"));
+  $("inspect").click();
+  await vi.waitFor(() => expect($("status").textContent).toContain("No se pudo inspeccionar"));
+  expect(close).not.toHaveBeenCalled();
+  $("inspect").click();
+  await vi.waitFor(() => expect(close).toHaveBeenCalled());
+  expect(executeScript).toHaveBeenLastCalledWith(expect.objectContaining({ target: { tabId: 7 } }));
+});
+
 it("explains pages it cannot read", async () => {
   executeScript.mockRejectedValue(new Error("Cannot access"));
   await initPopup();
   expect($("status").textContent).toContain("no permite analizar");
   expect($("results").hidden).toBe(true);
+  expect($<HTMLButtonElement>("inspect").disabled).toBe(true);
 });

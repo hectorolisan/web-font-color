@@ -1,6 +1,7 @@
+import { inspect } from "./overlay";
 import { scan } from "./scan";
 
-const api = { scan };
+const api = { scan, inspect };
 
 declare global {
   // only var declares a property of globalThis
