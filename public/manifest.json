@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Web Font Color",
+  "version": "1.0.0",
+  "description": "Descubre las fuentes y los colores de cualquier web, inspecciona sus textos y copia la paleta como CSS o Tailwind.",
+  "homepage_url": "https://github.com/hectorolisan/web-font-color",
+  "minimum_chrome_version": "131",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Ver fuentes y colores"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'"
+  }
+}
