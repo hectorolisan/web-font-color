@@ -48,7 +48,10 @@ function renderFont({ name, source, weights, share: part }: FontSummary, copy: (
   const details = create("span", "font-mono text-[11px] text-muted-foreground", weights.join(" · "));
   const text = create("span", "flex min-w-0 flex-1 flex-col");
   text.append(title, details);
-  button.append(text, create("span", "font-mono text-[11px] text-muted-foreground", share.format(part)));
+  button.append(
+    text,
+    create("span", "font-mono text-[11px] text-muted-foreground", part < 0.01 ? "< 1 %" : share.format(part)),
+  );
   item.append(button);
   return item;
 }

@@ -4,8 +4,8 @@ export interface Font {
   source: Source;
 }
 
-const GENERIC =
-  /^(serif|sans-serif|monospace|cursive|fantasy|math|emoji|system-ui|ui-(serif|sans-serif|monospace|rounded))$/i;
+// without ui-serif, ui-monospace and the like: Chrome skips them
+const GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|math|emoji|system-ui)$/i;
 const SAMPLE = "mmmmmmmmmmlli10WQ@&";
 
 /** Names of a computed `font-family`, without quotes. Escapes stay as they are. */

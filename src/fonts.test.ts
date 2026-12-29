@@ -36,6 +36,6 @@ it("skips web fonts that did not load and fonts that are not installed", () => {
 
 it("ends in the generic family, or in the default one", () => {
   const find = createFontFinder();
-  expect(find("Missing, sans-serif")).toEqual({ name: "sans-serif", source: "generic" });
+  expect(find("ui-sans-serif, Missing, sans-serif")).toEqual({ name: "sans-serif", source: "generic" });
   expect(find("Missing")).toEqual({ name: "serif", source: "generic" });
 });
