@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Web Font Color",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Descubre las fuentes y los colores de cualquier web, inspecciona sus textos y copia la paleta como CSS o Tailwind.",
   "homepage_url": "https://github.com/hectorolisan/web-font-color",
   "minimum_chrome_version": "131",
