@@ -14,7 +14,46 @@
     </header>
 
     <main class="flex flex-col gap-2">
-      <p id="status" role="status" class="text-xs text-muted-foreground">Analizando la página…</p>
+      <div class="flex min-h-7 items-center gap-2">
+        <p id="status" role="status" class="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+          Analizando la página…
+        </p>
+      </div>
+
+      <div id="results" class="flex flex-col gap-2" hidden>
+        <div class="flex max-h-104 scrollbar-thin flex-col gap-2 overflow-y-auto">
+          <section class="card">
+            <h2>Fuentes</h2>
+            <ul id="fonts"></ul>
+          </section>
+          <section class="card">
+            <div class="flex items-center">
+              <h2 class="flex-1">Colores</h2>
+              <select id="format" aria-label="Formato de color" class="format-select">
+                <option value="hex">Hex</option>
+                <option value="rgb">RGB</option>
+                <option value="hsl">HSL</option>
+                <option value="hsv">HSV</option>
+                <option value="oklch">OKLCH</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <h3>Texto</h3>
+                <ul id="texts"></ul>
+              </div>
+              <div>
+                <h3>Fondo</h3>
+                <ul id="backgrounds"></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="css" type="button" class="export">Copiar CSS</button>
+          <button id="tailwind" type="button" class="export">Copiar Tailwind</button>
+        </div>
+      </div>
     </main>
 
     <footer
