@@ -90,7 +90,8 @@ body {
     /* the transparent border is the gap with the content */
     border: solid transparent;
     border-width: 0 0 0 6px;
-    border-radius: 9px 3px 3px 9px;
+    /* the gap eats 6px of the left radius, only across: 3px are left on every corner */
+    border-radius: 9px 3px 3px 9px / 3px;
     background: color-mix(in srgb, var(--muted-foreground) 50%, transparent) padding-box;
   }
   &::-webkit-scrollbar-thumb:hover {
