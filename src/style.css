@@ -81,6 +81,23 @@ body {
   @apply rounded-md border bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:bg-muted;
 }
 
+/* only the webkit pseudo-elements remove the arrows and round the thumb */
+@utility scroller {
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+  &::-webkit-scrollbar-thumb {
+    /* the transparent border is the gap with the content */
+    border: solid transparent;
+    border-width: 0 0 0 6px;
+    border-radius: 9px 3px 3px 9px;
+    background: color-mix(in srgb, var(--muted-foreground) 50%, transparent) padding-box;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+}
+
 /* customizable select; older browsers fall back to the native one */
 @utility format-select {
   @apply rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted;
