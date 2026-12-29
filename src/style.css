@@ -42,7 +42,8 @@
   * {
     @apply border-border;
   }
-  button:not(:disabled) {
+  button:not(:disabled),
+  select {
     cursor: pointer;
   }
   :focus-visible {
@@ -54,9 +55,52 @@
   h1 {
     @apply font-heading leading-[1.1] font-extrabold tracking-[-0.01em];
   }
+  h2 {
+    @apply px-1.5 text-xs font-medium;
+  }
+  h3 {
+    @apply px-1.5 text-[11px] text-muted-foreground;
+  }
 }
 
 /* unlayered: Chrome sets its own body font on extension pages, which beats any layer */
 body {
   @apply font-sans;
+}
+
+@utility card {
+  @apply rounded-xl border bg-card p-1.5 shadow-xs;
+}
+
+/* button with a value to copy */
+@utility row {
+  @apply flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-muted;
+}
+
+@utility export {
+  @apply rounded-md border bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:bg-muted;
+}
+
+/* customizable select; older browsers fall back to the native one */
+@utility format-select {
+  @apply rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted;
+
+  &,
+  &::picker(select) {
+    appearance: base-select;
+  }
+  &::picker(select) {
+    @apply rounded-xl border border-border bg-card p-1 text-foreground shadow-lg;
+  }
+  & option {
+    @apply flex items-center gap-6 rounded-lg px-3 py-1;
+  }
+  & option:is(:hover, :focus-visible, :checked) {
+    @apply bg-muted;
+  }
+  & option::checkmark {
+    order: 1;
+    margin-left: auto;
+    content: "✓";
+  }
 }
